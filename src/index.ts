@@ -129,3 +129,23 @@ export {
   GL_KEYDOWN_TOPIC,
   GL_KEYUP_TOPIC,
 };
+
+export { default as WebGPURenderer } from "./core/WebGPURenderer";
+export { default as WebGLRenderer } from "./core/WebGLRenderer";
+export { createRenderer } from "./core/Renderer";
+export type { Renderer, RendererOptions } from "./core/Renderer";
+export { default as RenderGeometry } from "./core/RenderGeometry";
+export { default as RenderMaterial } from "./core/RenderMaterial";
+export { default as WebGPUMesh } from "./core/WebGPUMesh";
+export { default as WebGPUProgram } from "./core/WebGPUProgram";
+export { default as WebGPUDrawSet } from "./core/WebGPUDrawSet";
+export type { WebGPUParams } from "./core/WebGPURenderer";
+export { default as WebGPUBuffer } from "./core/WebGPUBuffer";
+export { default as WebGPUTexture } from "./core/WebGPUTexture";
+export { default as WebGPUBindings } from "./core/WebGPUBindings";
+export { default as WebGPUComputeProgram } from "./core/WebGPUComputeProgram";
+export { default as WebGPUFullscreenPass } from "./core/WebGPUFullscreenPass";
+export { default as WebGPUUniforms } from "./core/WebGPUUniforms";
+export type { WebGPUUniformSchema } from "./core/WebGPUUniforms";
+export { default as WebGPUResources } from "./core/WebGPUResources";
+export type { WebGPUResourceMap } from "./core/WebGPUResources";

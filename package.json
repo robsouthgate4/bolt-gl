@@ -42,7 +42,8 @@
     "fflate": "^0.8.2",
     "gl-matrix": "^3.4.3",
     "os-browserify": "^0.3.0",
-    "p-map": "^5.5.0"
+    "p-map": "^5.5.0",
+    "@webgpu/types": "^0.1.72"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.14.2",

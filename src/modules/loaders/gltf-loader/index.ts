@@ -30,6 +30,8 @@ import skinFragmentShader from "./shaders/skin/skin.frag";
 import vertexShader from "./shaders/color/color.vert";
 import fragmentShader from "./shaders/color/color.frag";
 import { DracoDecoder } from "./draco-decoder";
+import { loadGLTFGeometry } from "./geometry";
+import AnimatedGeometry from "./AnimatedGeometry";
 
 export type TypedArray =
   | Int8ArrayConstructor
@@ -783,6 +785,8 @@ interface Buffer {
 }
 
 export default class GLTFLoader {
+  loadGeometry(url: string) { return loadGLTFGeometry(url); }
+  loadAnimatedGeometry(url: string) { return AnimatedGeometry.load(url); }
   private _accessorSize: { [key: string]: number } = {
     SCALAR: 1,
     VEC2: 2,

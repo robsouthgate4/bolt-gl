@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bolt · Spinning cube</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        background: #060910;
+        color: #e8edf6;
+        font: 16px system-ui;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      header {
+        position: fixed;
+        top: 24px;
+        left: 24px;
+      }
+      a {
+        color: #93c5fd;
+        margin-right: 16px;
+      }
+      #status {
+        max-width: 480px;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "gl-matrix": "/node_modules/gl-matrix/esm/index.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <strong>Bolt · Spinning cube</strong>
+      <p>
+        <a href="?backend=webgpu">WebGPU</a><a href="?backend=webgl">WebGL</a>
+      </p>
+      <p id="status">Initializing…</p>
+    </header>
+    <canvas aria-label="Rotating coloured cube"></canvas>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

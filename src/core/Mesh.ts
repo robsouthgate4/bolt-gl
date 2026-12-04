@@ -221,6 +221,7 @@ export default class Mesh {
 
     this._faces = [];
 
+    this._ibo?.delete();
     this._vao.delete();
   }
 

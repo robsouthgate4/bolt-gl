@@ -1,6 +1,7 @@
 import { mat4, quat, vec3 } from "gl-matrix";
 import { DrawSet, Mesh, Node, Program, Texture2D, Transform } from "../../../index";
 import Skin from "./Skin";
+import AnimatedGeometry from "./AnimatedGeometry";
 export declare type TypedArray = Int8ArrayConstructor | Uint8ArrayConstructor | Int16ArrayConstructor | Uint16ArrayConstructor | Int32ArrayConstructor | Uint32ArrayConstructor | Float32ArrayConstructor;
 export declare type GlTfId = number;
 /**
@@ -730,6 +731,8 @@ interface Buffer {
     glBuffer: WebGLBuffer;
 }
 export default class GLTFLoader {
+    loadGeometry(url: string): Promise<import("../../../index").RenderGeometry>;
+    loadAnimatedGeometry(url: string): Promise<AnimatedGeometry>;
     private _accessorSize;
     private _typedArrayMap;
     private _path;
