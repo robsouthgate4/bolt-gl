@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bolt · Compute volume</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">{"imports":{"gl-matrix":"/node_modules/gl-matrix/esm/index.js"}}</script>
+  <style>
+    body { background: #0b1420; color: #dfe8ef; font: 16px system-ui; max-width: 760px; margin: 40px auto; padding: 20px; }
+    canvas { width: 100%; height: 360px; }
+    input { width: 100%; }
+  </style>
+  <h1>Compute → 3D texture → render</h1>
+  <p>Compute fills a 16³ volume once. Move the slice to sample that same GPU texture. Rendering stops between changes.</p>
+  <canvas aria-label="Slice through a compute-generated colour volume"></canvas>
+  <label>Volume slice <input type="range" min="0" max="1" step="0.01" value="0.5" /></label>
+  <pre role="status">Preparing…</pre>
+  <script type="module">
+    import { createVolumeDemo } from './volume.js';
+    const status = document.querySelector('pre');
+    try {
+      const demo = await createVolumeDemo(document.querySelector('canvas'));
+      await demo.draw();
+      status.textContent = 'Compute generated the volume. No CPU readback. Idle until the slice changes.';
+      let timer;
+      let busy = false;
+      let dirty = false;
+      const draw = async () => {
+        dirty = true;
+        if (busy || document.hidden) return;
+        busy = true;
+        try {
+          while (dirty && !document.hidden) {
+            dirty = false;
+            await demo.draw(Number(document.querySelector('input').value));
+          }
+        } catch (error) { status.textContent = error.message; }
+        finally { busy = false; }
+      };
+      document.querySelector('input').addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(draw, 80);
+      });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && dirty) draw(); });
+      window.addEventListener('pagehide', () => { clearTimeout(timer); demo.dispose(); }, { once: true });
+    } catch (error) { status.textContent = error.message; }
+  </script>
+</html>

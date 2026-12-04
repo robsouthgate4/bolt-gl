@@ -52,63 +52,54 @@ export default class DrawState {
   }
 
   uniformFloat(uniform: string, value: number) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setFloat(uniform, value);
 
     return this;
   }
 
   uniformVector2(uniform: string, value: vec2) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setVector2(uniform, value);
 
     return this;
   }
 
   uniformVector3(uniform: string, value: vec3) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setVector3(uniform, value);
 
     return this;
   }
 
   uniformVector4(uniform: string, value: vec4) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setVector4(uniform, value);
 
     return this;
   }
 
   uniformMatrix3(uniform: string, value: mat3) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setMatrix3(uniform, value);
 
     return this;
   }
 
   uniformMatrix4(uniform: string, value: mat4) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setMatrix4(uniform, value);
 
     return this;
   }
 
   uniformInt(uniform: string, value: number) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setInt(uniform, value);
 
     return this;
   }
 
   uniformBoolean(uniform: string, value: number) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setBool(uniform, value);
 
     return this;
   }
 
   uniformTexture(uniform: string, texture: TextureCube | Texture2D) {
-    this._drawSet?.program.activate();
     this._drawSet && this._drawSet.program.setTexture(uniform, texture);
 
     return this;
@@ -224,10 +215,18 @@ export default class DrawState {
       this._bolt.disableCullFace();
     }
 
+    if(this._fbo !== undefined) {
+      this._fbo.bind();
+    }
+
     if (this._drawSet !== undefined) {
       this._bolt.draw(this._drawSet);
     } else if (this._node !== undefined) {
       this._bolt.draw(this._node);
+    }
+
+    if(this._fbo !== undefined) {
+      this._fbo.unbind();
     }
 
     return this;
